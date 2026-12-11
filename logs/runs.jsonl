@@ -1,0 +1,1 @@
+{"run_id": "20261211T091008Z_6a5c8430", "milestone": "M0", "script": "m0_baseline/run.py", "model": "mlx-community/Qwen2.5-1.5B-Instruct-bf16", "n_prompts": 24, "seconds": 33.2, "output": "m0_baseline/results/20261211T091008Z_6a5c8430.json"}
