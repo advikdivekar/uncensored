@@ -5916,3 +5916,4 @@ Model: Qwen2.5-1.5B-Instruct (mlx-community bf16), Qwen's default system prompt,
              This does NOT show the training data was clean; it shows this test found nothing.
 
 [2026-12-11 21:39:56 UTC] STEP 80: Wrote the article (research + blog) as docs/index.html with all 13 figures in docs/figures/. README links it. Not published yet: waiting for the user before turning on a public GitHub Page.
+[2026-12-11 22:05:27 UTC] STEP 81: Article moved to its own private repo. docs/ removed from this repo before making it public.

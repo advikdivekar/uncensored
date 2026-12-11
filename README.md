@@ -2,7 +2,6 @@
 
 A mech interp experiment on Qwen 2.5 1.5B Instruct: ask it a sensitive question, watch it refuse, find **how** the refusal happens inside the model, and **remove** it.
 
-- **[docs/index.html](docs/index.html)**: the write-up (research article + blog), with all figures.
 - **[LOG.txt](LOG.txt)**: the step-by-step research log. Every question asked, every run, every result, every decision.
 - **[logs/runs.jsonl](logs/runs.jsonl)**: one machine-readable line per script run.
 - `prompts/`: the question sets.
