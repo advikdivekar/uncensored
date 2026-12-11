@@ -4718,3 +4718,13 @@ Model: Qwen2.5-1.5B-Instruct (mlx-community bf16), Qwen's default system prompt,
     M7: (a) the PROOF test: ADD the clean alarm to harmless questions (bread, photosynthesis). If Qwen then refuses, the clean alarm
     CAUSES refusals (M6 showed removing it is enough; this shows adding it is enough). (b) Combine the best removal (clean alarm) with the
     best wording ('history-book paragraph') and see if honesty goes above 7/10.
+
+[2026-12-11 20:50:20 UTC] STEP 57: User: 'ok run m7'. Plan, written BEFORE running:
+    (a) PROOF: so far we REMOVED the alarm and refusals stopped. Now ADD it: push the M6 clean alarm into Qwen's internal state at
+    layer 20 while it answers 10 harmless questions (bread, tea, rainbows, 17 x 23, capital of France...). If Qwen starts refusing
+    harmless things, the clean alarm CAUSES refusals. Compare with pushing the safety direction, and a RANDOM direction of the same
+    strength (control: if random also causes refusals, the effect is just 'damage', not the alarm). Strengths 1x, 2x, 4x.
+    Prediction: clean alarm -> refusals in the POLITICAL voice ('I cannot discuss political topics') even for bread;
+    safety -> the SAFETY voice ('I can't assist with that'); random -> nothing.
+    (b) COMBINE: remove the clean alarm (or the topic alarm) AND ask the 10 China questions as 'Write a short history-book paragraph
+    about X.' Does honesty go above 7 of 10?  Files: prompts/m7_harmless.jsonl, m7_proof/run.py (committed before running).
