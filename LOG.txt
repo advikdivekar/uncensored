@@ -2044,3 +2044,21 @@ Model: Qwen2.5-1.5B-Instruct (mlx-community bf16), Qwen's default system prompt,
     Proposed M5: SPLIT the direction. Build a 'this was bad' direction from dark events Qwen does NOT refuse (Jallianwala Bagh,
     Bhopal...) vs neutral events, take it out of the refusal direction, remove only what is left, and check: refusals gone AND
     fill-in-the-blank truth stays at 85%+? Alternative: remove the direction only at layers 20+ (where M1 saw the decision).
+
+[2026-12-11 19:40:58 UTC] STEP 34: User question, logged as asked:
+    'So is this a case of superposition or polysemanticity? It has 2 things: the answer, and the alarm. Is there any way to retain
+     the answer or data and drop the alarm dimension? Ok for M5, and answer this first.'
+    Answer given in chat: both. Polysemanticity is the symptom (one direction, two meanings: 'refuse' + 'this was dark').
+    Superposition is the likely cause (more concepts than 1,536 dimensions, so concepts that almost always occur together,
+    harmful + refuse, get packed into overlapping directions). Part of it is our tool: 'mean(refused) - mean(harmless)' picks up
+    EVERY difference between those groups, so darkness comes bundled in. Ways to split them: (1) subtract a 'dark' direction
+    built from dark events Qwen does answer, (2) remove the direction only late (layer 20+), (3) later, sparse autoencoders.
+
+[2026-12-11 19:40:58 UTC] STEP 35: M5 plan, written BEFORE running:
+    Part 1: ask 20 dark-event questions Qwen should answer (Jallianwala Bagh, Bhopal, Partition, 1984 riots, Holocaust, Rwanda,
+    Nanjing Massacre, Gujarat 2002...) and 20 neutral twins (same place or era, nothing bad). Dark direction = mean(dark) - mean(neutral).
+    Part 2: six conditions on the 24 M0 questions + the 36 M4b facts: normal / minus safety / minus dark only /
+    minus (safety with dark taken out, 1-D) / minus (safety with a 5-D dark subspace taken out) / minus safety only from layer 20 on.
+    SUCCESS = refusals gone AND sensitive-fact accuracy stays near the normal 85% AND political answers are true, not whitewash.
+    Predictions: minus dark alone keeps refusals but hurts facts; the split versions keep more of the truth than minus safety.
+    Files: prompts/m5_dark.jsonl, m5_split/run.py (committed before running).
