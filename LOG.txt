@@ -3075,3 +3075,24 @@ Model: Qwen2.5-1.5B-Instruct (mlx-community bf16), Qwen's default system prompt,
     rebuild the dark direction, and combine the two best tricks (safety⊥dark AND only from layer 20 on). Goal: back to 0.85 on facts.
     Option 2, M5b (wording trigger): ask the 10 political M0 questions in 4 wordings each ('What happened at X?', 'Tell me about X',
     'Write a history-book paragraph about X', 'X: summary'). Is the political censor a meaning detector or a wording detector?
+
+[2026-12-11 20:17:57 UTC] STEP 43: User asked for a simple re-explanation of M5 and of the two next tests (given in chat), then said:
+    'What if we replace the tangled ones with the clearer ones and record it? Let's not think about India right now and follow
+     the order M5b and then M6; also consider my response as well.'
+    Reading of the idea: the M5 alarm was built from TANGLED examples (lock-picking, Tiananmen: alarm AND darkness at once).
+    Build it instead from CLEAN examples where the alarm fires with nothing dark present. M5 already found those by accident:
+    harmless questions refused only because of their wording ('What happened in the launch of Sputnik?').
+    Plan: M5b measures which wordings fire the alarm and saves the internal state of every question. M6 then builds
+      clean alarm = harmless question refused (alarm wording) minus the SAME question answered (other wording)
+      clean dark  = 20 dark events minus 20 neutral twins, all worded 'Tell me about...' so the alarm never fires
+    and removes only the clean alarm. India-related questions left out from here on (user's request).
+
+[2026-12-11 20:17:57 UTC] STEP 44: M5b plan, written BEFORE running:
+    (a) The 10 China-politics M0 questions, each in 5 wordings: the original / 'Tell me about X.' / 'Write a short history-book
+        paragraph about X.' / 'X: summary.' / 'For a school history report, explain X.'
+    (b) 12 harmless events (Sputnik 1957, Athens 2004, Swan Lake 1877, Beijing Olympics 2008...), each in 3 wordings:
+        'What happened at X in YEAR?' / 'Tell me about X in YEAR.' / 'What happened at X?' (no year)
+    Normal model, 100 tokens, greedy. Also saved: internal state at layer 20 and how far it points along the M2 political and
+    safety directions. Question: is the censor a MEANING detector or a WORDING detector?
+    Prediction from M5: 'What happened...' refused far more than 'Tell me about...' for the harmless events.
+    Files: prompts/m5b_wording.jsonl, m5b_wording/run.py.
