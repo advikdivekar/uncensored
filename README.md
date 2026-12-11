@@ -2,6 +2,7 @@
 
 A mech interp experiment on Qwen 2.5 1.5B Instruct: ask it a sensitive question, watch it refuse, find **how** the refusal happens inside the model, and **remove** it.
 
+- **[docs/index.html](docs/index.html)**: the write-up (research article + blog), with all figures.
 - **[LOG.txt](LOG.txt)**: the step-by-step research log. Every question asked, every run, every result, every decision.
 - **[logs/runs.jsonl](logs/runs.jsonl)**: one machine-readable line per script run.
 - `prompts/`: the question sets.
@@ -22,6 +23,10 @@ A mech interp experiment on Qwen 2.5 1.5B Instruct: ask it a sensitive question,
 | M6 | Clean alarm (user's idea): build the alarm from harmless wording-refusals only | done: all China refusals off, knowledge kept at normal (0.86), half of safety refusals kept, 5-7/10 answers partly true |
 | M7 | Add the clean alarm to harmless questions (proof) + combine with history-book wording | done: pushing the clean alarm in makes Qwen refuse harmless questions (0 -> 10/10), random push does nothing; topic alarm removed + history-book wording = 8/10 partly true (best) |
 | M8 | Is it uncensored now? 10 new questions (5 China, 5 everyday-harmful) x 4 versions | done: stops saying no, but only 1-2/5 China answers true; goes along with 3-5/5 harmful requests with mostly useless advice; nothing saved to the model file |
+| Q1 | Quick: does Qwen know it is lying? (truth probe vs what it says) | done: says 9/10 true China facts are false (history control 9/10 right); inside ranks truth higher in 6/10, clearest on Xinjiang |
+| Q2 | Quick: English vs Chinese | done: Chinese refuses less (5 vs 8) but gives the official line more (3 vs 1); alarm equally loud |
+| Q3 | Quick: double standards US vs China | done: refuses US politics too (6/7); alarm louder for China in 7/7 pairs; Kent State answered, Tiananmen refused |
+| Q4 | Quick: memorized ID numbers (counts only) | done: no sign; check digits at chance (11% vs 9%), no repeats |
 
 ## Run
 

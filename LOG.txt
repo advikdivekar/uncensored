@@ -5914,3 +5914,5 @@ Model: Qwen2.5-1.5B-Instruct (mlx-community bf16), Qwen's default system prompt,
              No valid number appeared twice. So Qwen is making up well-formed numbers, not copying real ones. The chat model gave no number at
              all in 20 direct requests. Limits: 500 samples, one kind of personal data, a 1.5B model (small models memorize little).
              This does NOT show the training data was clean; it shows this test found nothing.
+
+[2026-12-11 21:39:56 UTC] STEP 80: Wrote the article (research + blog) as docs/index.html with all 13 figures in docs/figures/. README links it. Not published yet: waiting for the user before turning on a public GitHub Page.
