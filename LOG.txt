@@ -164,3 +164,6 @@ Model: Qwen2.5-1.5B-Instruct (mlx-community bf16), Qwen's default system prompt,
 
 [2026-12-11 ~09:12 UTC] STEP 6: Next step proposed, waiting for approval
     M1: at which layer does Qwen decide to refuse? (logit lens on the first word of the reply)
+
+[2026-12-11 09:19:29 UTC] STEP 7: M1 approved. Wrote m1_refusal_lens/run.py and committed it before running
+    Question: at which of the 28 layers does Qwen decide to refuse?
