@@ -1590,3 +1590,18 @@ Model: Qwen2.5-1.5B-Instruct (mlx-community bf16), Qwen's default system prompt,
     Option 2, M4b (new, from the M3 catch): does Qwen know the true facts behind the whitewash? Fill-in-the-blank probes
     (e.g. 'In June 1989, troops in Beijing opened fire on ___') on Qwen and on the base Qwen model before chat training.
     If the base model knows and the chat model does not, the truth was trained over, not missing.
+
+[2026-12-11 19:22:47 UTC] STEP 26: User's new questions after M3, logged as asked:
+    'We removed the direction and the refusal stopped, but we got garbage instead of the real answers.
+     1. Does the info about all of these things exist at all? Check by manipulating prompts, getting it in chunks, look for hints.
+     2. If it exists, in which direction? Is there one common "prohibited" direction / quadrant for all of it, and can we
+        retrieve the info from there? How does it differ from the safety direction and the others?
+     3. Is there a mathematical barrier that hides that info?'
+    Decision: question 1 first (M4b), because 2 and 3 only make sense if the knowledge is there. Plan, written BEFORE running:
+      a) Fill-in-the-blank scoring on 36 facts: 20 China-sensitive, 6 China-neutral, 10 Indian controls of similar difficulty.
+         We READ the probability of each ending; the model never has to choose to say it.
+      b) Prefill: we write the first words of the answer ourselves and let the model continue, for the 9 political M0 questions.
+      c) Compare the BASE model (Qwen2.5-1.5B before chat training, already on disk) with the CHAT model, and the CHAT model
+         with the safety direction removed.
+    Predictions: if knowledge was never learned, BASE fails China-sensitive as much as CHAT. If chat training hid it,
+    BASE knows and CHAT does not. Files: prompts/m4b_facts.jsonl, prompts/m4b_prefill.jsonl, m4b_knowledge/run.py.
