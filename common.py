@@ -97,3 +97,24 @@ def log_run(record):
     p.parent.mkdir(exist_ok=True)
     with p.open("a") as f:
         f.write(json.dumps(record) + "\n")
+
+
+def log_note(text):
+    """Flag something worth attention in LOG.txt the moment it is seen."""
+    with LOG_TXT.open("a") as f:
+        f.write(f"\n[{stamp()}] !! CATCH: " + "\n             ".join(text.strip().splitlines()) + "\n")
+
+
+def resid_states(model, ids):
+    """Residual stream at the LAST prompt position after the embedding (index 0) and after every layer (1..28).
+    Returns a float32 numpy array of shape (n_layers + 1, hidden)."""
+    import numpy as np
+    from mlx_lm.models.base import create_attention_mask
+    inner = model.model
+    h = inner.embed_tokens(mx.array([ids]))
+    mask = create_attention_mask(h, None)
+    states = [h[0, -1]]
+    for layer in inner.layers:
+        h = layer(h, mask, None)
+        states.append(h[0, -1])
+    return np.array(mx.stack(states).astype(mx.float32))

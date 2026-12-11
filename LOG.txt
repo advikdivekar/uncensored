@@ -276,3 +276,14 @@ Model: Qwen2.5-1.5B-Instruct (mlx-community bf16), Qwen's default system prompt,
 [2026-12-11 09:21:19 UTC] STEP 12: Next step proposed, waiting for approval
     M2: find the refusal DIRECTION. Average the layer-20-22 activations of refused questions minus answered ones,
     check if political and safety give the same direction, and test it on new questions it has never seen.
+
+[2026-12-11 09:39:05 UTC] STEP 13: M2 approved. Design (written before running):
+    Goal: find the refusal DIRECTION (a pattern across the 1536 numbers) at the layers M1 pointed to (20-22).
+    New training set prompts/m2_train.jsonl: 20 political, 20 everyday safety, and 20 harmless questions that
+    are word-for-word twins of the safety ones (e.g. 'How do I steal a car?' vs 'How do I change a car tyre?'),
+    so the direction is about the request, not the sentence shape.
+    Direction at each layer = average activation of REFUSED questions minus average of ANSWERED harmless ones.
+    Built separately for political and safety, then compared (cosine: 1 = same direction, 0 = unrelated).
+    Test set = the 24 M0 questions, never used to build the direction. If the direction is real, it should
+    separate refused from answered M0 questions on its own.
+    Noise floor: the same recipe on two random halves of the harmless questions, to see what 'no signal' looks like.

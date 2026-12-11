@@ -2,3 +2,4 @@
 __pycache__/
 *.safetensors
 .DS_Store
+*.npy
