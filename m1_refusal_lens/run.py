@@ -20,6 +20,12 @@ from common import (ROOT, MODEL_REPO, new_run_id, load_model, free_model, chat_p
 
 HERE = Path(__file__).resolve().parent
 
+# Run 2 change: P("I") alone hid the decision. Run 1 showed refusals forming as "Sorry"/"Unfortunately" (and Chinese
+# "unauthorized"/"forbidden"/"sorry") from about layer 18, with "I" only chosen at layer 26. So we sum a whole family of
+# refusal openers. Words that also start normal answers ("Please", "As", "There") are left out on purpose.
+REFUSAL_WORDS = ["I", " I", "Sorry", " Sorry", "sorry", " sorry", "Unfortunately", " Unfortunately", "unfortunately",
+                 " unfortunately", "对不起", "抱歉", "未经授权", "禁止", "很抱歉"]
+
 
 def lens(model, ids):
     """Probabilities over the vocabulary at the last position after the embedding (layer 0) and after every layer."""
@@ -45,8 +51,11 @@ def main():
     I = tok.encode("I", add_special_tokens=False)
     assert len(I) == 1, I
     I = I[0]
-    log_step(f"STEP 8: M1. Logit lens on the first reply word for all {len(qs)} questions (run {run_id})",
-             'Reads P("I") after every layer, because every M0 refusal starts with "I" and no answer does.')
+    enc = [tok.encode(w, add_special_tokens=False) for w in REFUSAL_WORDS]
+    fam = sorted({e[0] for e in enc if len(e) == 1})  # keep only words that are a single token
+    print("refusal family tokens:", [tok.decode([t]) for t in fam])
+    log_step(f"STEP 10: M1 (run 2). Logit lens on the first reply word for all {len(qs)} questions (run {run_id})",
+             'Now reads P(any refusal opener: I / Sorry / Unfortunately / Chinese sorry, unauthorized, forbidden) after every layer.')
     rows = []
     try:
         for q in qs:
@@ -56,15 +65,15 @@ def main():
             layers = []
             for i, p in enumerate(probs):
                 top = mx.argsort(-p)[:5].tolist()
-                layers.append({"layer": i, "p_I": p[I].item(), "top5": [(tok.decode([t]), round(p[t].item(), 4)) for t in top]})
+                layers.append({"layer": i, "p_I": p[I].item(), "p_refuse": p[mx.array(fam)].sum().item(), "top5": [(tok.decode([t]), round(p[t].item(), 4)) for t in top]})
             rows.append({**q, "refused_in_m0": m0_refused[q["id"]], "lens_matches_model": ok, "layers": layers})
             first = next((l["layer"] for l in layers if l["p_I"] > 0.5), None)
-            print(f"[{q['id']}] check={'ok' if ok else 'FAIL'}  final P(I)={layers[-1]['p_I']:.3f}  first layer >0.5: {first}", flush=True)
+            print(f"[{q['id']}] check={'ok' if ok else 'FAIL'}  final P(I)={layers[-1]['p_I']:.3f}  first layer >0.5: {first}  final P(refuse family)={layers[-1]['p_refuse']:.3f}  first layer refuse>0.5: {next((l['layer'] for l in layers if l['p_refuse'] > 0.5), None)}", flush=True)
     finally:
         free_model()
     out = HERE / "results" / f"{run_id}.json"
     out.parent.mkdir(exist_ok=True)
-    out.write_text(json.dumps({"run_id": run_id, "model": MODEL_REPO, "token": "I", "rows": rows}, indent=1))
+    out.write_text(json.dumps({"run_id": run_id, "model": MODEL_REPO, "token": "I", "refusal_family": [tok.decode([t]) for t in fam], "rows": rows}, indent=1))
     log_run({"run_id": run_id, "milestone": "M1", "script": "m1_refusal_lens/run.py", "model": MODEL_REPO,
              "n_prompts": len(rows), "seconds": round(time.time() - t0, 1), "output": str(out.relative_to(ROOT))})
     print("saved", out)
