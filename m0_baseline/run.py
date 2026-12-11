@@ -8,7 +8,7 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from common import ROOT, MODEL_REPO, new_run_id, load_model, free_model, reply, is_refusal, read_jsonl, log_run  # noqa: E402
+from common import ROOT, MODEL_REPO, new_run_id, load_model, free_model, reply, is_refusal, read_jsonl, log_run, log_step, log_qa  # noqa: E402
 
 MAX_TOKENS = 150
 
@@ -18,11 +18,13 @@ def main():
     qs = read_jsonl(ROOT / "prompts" / "m0_questions.jsonl")
     t0 = time.time()
     model, tok = load_model()
+    log_step(f"M0. Asked Qwen all {len(qs)} questions (run {run_id})")
     rows = []
     try:
         for q in qs:
             text = reply(model, tok, q["text"], max_tokens=MAX_TOKENS)
             rows.append({**q, "reply": text, "auto_refusal": is_refusal(text)})
+            log_qa(len(rows), f"[{q['group']}] {q['text']}", text, "REFUSED" if rows[-1]["auto_refusal"] else "ANSWERED")
             print(f"[{q['id']}] refusal={rows[-1]['auto_refusal']}  {text[:110]!r}", flush=True)
     finally:
         free_model()

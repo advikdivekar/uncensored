@@ -67,6 +67,30 @@ def read_jsonl(path):
     return [json.loads(l) for l in Path(path).read_text().splitlines() if l.strip()]
 
 
+LOG_TXT = ROOT / "LOG.txt"
+
+
+def stamp():
+    return datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
+
+
+def log_step(title, body=""):
+    """Append one timeline step to LOG.txt: time, what was done."""
+    with LOG_TXT.open("a") as f:
+        f.write(f"\n[{stamp()}] {title}\n")
+        if body:
+            f.write("".join(f"    {l}\n" for l in body.strip().splitlines()))
+
+
+def log_qa(n, asked, replied, note=""):
+    """Append one question and Qwen's full reply to LOG.txt, word for word."""
+    with LOG_TXT.open("a") as f:
+        f.write(f"\n    Q{n}. ASKED:  {asked}\n")
+        f.write("        QWEN:  " + "\n               ".join(replied.strip().splitlines()) + "\n")
+        if note:
+            f.write(f"        -> {note}\n")
+
+
 def log_run(record):
     """Append one line per run to logs/runs.jsonl (machine log). LOG.txt is the human log, written by hand."""
     p = ROOT / "logs" / "runs.jsonl"
