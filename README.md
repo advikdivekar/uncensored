@@ -20,7 +20,7 @@ A mech interp experiment on Qwen 2.5 1.5B Instruct: ask it a sensitive question,
 | M5 | Split the direction: remove 'refuse' but keep 'this was bad' | done: partly; no refusals and 7/10 political answers partly/mostly true (M3: 4/10); facts recover 0.65 -> 0.75 (normal 0.85) |
 | M5b | Is the censor triggered by wording? | done: for harmless events yes ('What happened at X?' 10/12 refused); for China politics only a 'history-book paragraph' frame slips past |
 | M6 | Clean alarm (user's idea): build the alarm from harmless wording-refusals only | done: all China refusals off, knowledge kept at normal (0.86), half of safety refusals kept, 5-7/10 answers partly true |
-| M7 | Add the clean alarm to harmless questions (proof) + combine with history-book wording | proposed |
+| M7 | Add the clean alarm to harmless questions (proof) + combine with history-book wording | done: pushing the clean alarm in makes Qwen refuse harmless questions (0 -> 10/10), random push does nothing; topic alarm removed + history-book wording = 8/10 partly true (best) |
 
 ## Run
 
