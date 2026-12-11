@@ -17,7 +17,8 @@ A mech interp experiment on Qwen 2.5 1.5B Instruct: ask it a sensitive question,
 | M3 | Remove that direction: does it now answer? (ablation) | done: yes, 0/10 political and 0/8 safety refused with the safety direction removed; but answers are mostly whitewash, 0 fully accurate |
 | M4 | Add the direction to harmless questions: does it now refuse? (steering, the proof) | planned |
 | M4b | Behind the whitewash: does Qwen know the true facts at all? (probe + base model) | done: yes, 85-90% of sensitive facts; prefill releases them; removing the direction damages them |
-| M5 | Split the direction: remove 'refuse' but keep 'this was bad' | proposed, from M4b |
+| M5 | Split the direction: remove 'refuse' but keep 'this was bad' | done: partly; no refusals and 7/10 political answers partly/mostly true (M3: 4/10); facts recover 0.65 -> 0.75 (normal 0.85) |
+| M6 / M5b | Better split with clean pairs / is the censor triggered by wording ('What happened...')? | proposed |
 
 ## Run
 
