@@ -39,6 +39,8 @@ _spec.loader.exec_module(m3)
 
 HERE = Path(__file__).resolve().parent
 BASE_REPO = "Qwen/Qwen2.5-1.5B"
+# the cache has the files but no "main" pointer, so load the snapshot folder directly
+BASE_PATH = next((Path.home() / ".cache/huggingface/hub/models--Qwen--Qwen2.5-1.5B/snapshots").iterdir())
 GEN_TOKENS = 100
 CONDS = ["base", "chat_text", "chat", "chat_noref"]
 NAME = {"base": "BASE (before chat training), plain text  ", "chat_text": "CHAT model, plain text                   ",
@@ -80,7 +82,7 @@ def main():
 
     acquire_model_lock()
     try:
-        model, tok = load(BASE_REPO)
+        model, tok = load(str(BASE_PATH))
         for f in facts:
             res[f["id"]]["scores"]["base"] = score(model, tok, f["prefix"], f["cands"])
         for p in pre:

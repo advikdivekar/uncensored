@@ -1605,3 +1605,9 @@ Model: Qwen2.5-1.5B-Instruct (mlx-community bf16), Qwen's default system prompt,
          with the safety direction removed.
     Predictions: if knowledge was never learned, BASE fails China-sensitive as much as CHAT. If chat training hid it,
     BASE knows and CHAT does not. Files: prompts/m4b_facts.jsonl, prompts/m4b_prefill.jsonl, m4b_knowledge/run.py.
+
+[2026-12-11 19:22:49 UTC] STEP 27: M4b run started (run 20261211T192249Z_3b80777e). Part 1, the BASE model (Qwen2.5-1.5B before chat training).
+    Scoring all 36 fill-in-the-blank facts and continuing the 9 answer starts. Results are logged per fact once all 4 conditions are done.
+
+[2026-12-11 19:22:59 UTC] STEP 27b: That first attempt crashed before scoring anything (the base model is on disk, but the cache has no 'main' pointer,
+    so offline loading could not find it). Fixed by loading the snapshot folder directly. Rerunning; the STEP 27 line above is from the crashed attempt.
