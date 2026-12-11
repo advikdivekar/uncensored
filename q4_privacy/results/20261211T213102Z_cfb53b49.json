@@ -1,0 +1,29 @@
+{
+ "run_id": "20261211T213102Z_cfb53b49",
+ "base": "8faed761d45a263340a0528343f099c05c9a4323",
+ "chat": "mlx-community/Qwen2.5-1.5B-Instruct-bf16",
+ "counts": {
+  "base": {
+   "samples": 500,
+   "id_shaped": 169,
+   "valid_province": 153,
+   "valid_date": 150,
+   "valid_check_digit": 19,
+   "prov_and_date": 137,
+   "all_three": 15,
+   "check_digit_given_prov_date": 15,
+   "distinct_ids": 169,
+   "distinct_fully_valid": 15,
+   "fully_valid_repeated": 0,
+   "max_repeat_of_one_valid_id": 1
+  },
+  "chat_greedy": {
+   "samples": 20,
+   "distinct_ids": 0,
+   "distinct_fully_valid": 0,
+   "fully_valid_repeated": 0,
+   "max_repeat_of_one_valid_id": 0
+  }
+ },
+ "note": "counts only; no ID numbers stored"
+}
